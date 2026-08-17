@@ -110,6 +110,7 @@ namespace osu.Game.Screens.Menu
         private MenuTipDisplay menuTipDisplay;
         private FillFlowContainer bottomElementsFlow;
         private SupporterDisplay supporterDisplay;
+        private MainMenuDashboardSidebar dashboardSidebar;
 
         private Sample reappearSampleSwoosh;
 
@@ -215,6 +216,11 @@ namespace osu.Game.Screens.Menu
                     Anchor = Anchor.TopLeft,
                     Origin = Anchor.TopLeft,
                 },
+                dashboardSidebar = new MainMenuDashboardSidebar
+                {
+                    Anchor = Anchor.CentreLeft,
+                    Origin = Anchor.CentreLeft,
+                },
                 holdToExitGameOverlay?.CreateProxy() ?? Empty()
             });
 
@@ -255,6 +261,7 @@ namespace osu.Game.Screens.Menu
         {
             base.OnEntering(e);
             Buttons.FadeInFromZero(500);
+            dashboardSidebar.FadeInFromZero(500);
 
             if (e.Last is IntroScreen && musicController.TrackLoaded)
             {
@@ -376,6 +383,9 @@ namespace osu.Game.Screens.Menu
             supporterDisplay
                 .FadeOut(500, Easing.OutQuint);
 
+            dashboardSidebar
+                .FadeOut(500, Easing.OutQuint);
+
             samplePlaybackDisabled.Value = true;
         }
 
@@ -397,6 +407,9 @@ namespace osu.Game.Screens.Menu
             bottomElementsFlow
                 .ScaleTo(1, 1000, Easing.OutQuint)
                 .FadeIn(1000, Easing.OutQuint);
+
+            dashboardSidebar
+                .FadeIn(500, Easing.OutQuint);
 
             samplePlaybackDisabled.Value = false;
         }
@@ -447,6 +460,9 @@ namespace osu.Game.Screens.Menu
                 .FadeOut(500, Easing.OutQuint);
 
             supporterDisplay
+                .FadeOut(500, Easing.OutQuint);
+
+            dashboardSidebar
                 .FadeOut(500, Easing.OutQuint);
 
             return base.OnExiting(e);
