@@ -23,12 +23,9 @@ namespace osu.Game.Overlays.Toolbar
     {
         private Box volumeBar;
 
-        protected override Anchor TooltipAnchor => Anchor.TopRight;
-
         public ToolbarMusicButton()
         {
             Hotkey = GlobalAction.ToggleNowPlaying;
-            ButtonContent.AutoSizeAxes = Axes.X;
         }
 
         [BackgroundDependencyLoader(true)]
@@ -36,14 +33,13 @@ namespace osu.Game.Overlays.Toolbar
         {
             StateContainer = music;
 
-            Flow.Padding = new MarginPadding { Horizontal = Toolbar.HEIGHT / 4 };
             Flow.Add(volumeDisplay = new CircularContainer
             {
-                Anchor = Anchor.CentreLeft,
-                Origin = Anchor.CentreLeft,
-                Width = 3f,
-                Height = IconContainer.Height,
-                Margin = new MarginPadding { Left = 7.5f, Right = 2.5f },
+                Anchor = Anchor.Centre,
+                Origin = Anchor.Centre,
+                Width = IconContainer.Width,
+                Height = 3f,
+                Margin = new MarginPadding { Top = 6f },
                 Masking = true,
                 Children = new[]
                 {
@@ -55,9 +51,9 @@ namespace osu.Game.Overlays.Toolbar
                     volumeBar = new Box
                     {
                         RelativeSizeAxes = Axes.Both,
-                        Height = 0f,
-                        Anchor = Anchor.BottomLeft,
-                        Origin = Anchor.BottomLeft,
+                        Width = 0f,
+                        Anchor = Anchor.CentreLeft,
+                        Origin = Anchor.CentreLeft,
                         Colour = Color4.White,
                     }
                 }
@@ -78,7 +74,7 @@ namespace osu.Game.Overlays.Toolbar
             base.LoadComplete();
 
             globalVolume = audio.Volume.GetBoundCopy();
-            globalVolume.BindValueChanged(v => volumeBar.ResizeHeightTo((float)v.NewValue, 200, Easing.OutQuint), true);
+            globalVolume.BindValueChanged(v => volumeBar.ResizeWidthTo((float)v.NewValue, 200, Easing.OutQuint), true);
         }
 
         protected override bool OnKeyDown(KeyDownEvent e)
@@ -123,14 +119,14 @@ namespace osu.Game.Overlays.Toolbar
             // avoid starting a new transform if one is already active.
             if (expandTransform == null)
             {
-                expandTransform = volumeDisplay.ResizeWidthTo(6, 500, Easing.OutQuint);
+                expandTransform = volumeDisplay.ResizeHeightTo(6, 500, Easing.OutQuint);
                 expandTransform.Finally(_ => expandTransform = null);
             }
 
             contractTransform?.Cancel();
             contractTransform = Scheduler.AddDelayed(() =>
             {
-                volumeDisplay.ResizeWidthTo(3f, 500, Easing.OutQuint);
+                volumeDisplay.ResizeHeightTo(3f, 500, Easing.OutQuint);
             }, 1000);
         }
     }

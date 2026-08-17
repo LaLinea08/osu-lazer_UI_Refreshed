@@ -39,7 +39,6 @@ namespace osu.Game.Tests.Visual.Menus
         {
             Anchor = Anchor.TopRight,
             Origin = Anchor.TopRight,
-            Y = Toolbar.HEIGHT,
         };
 
         [Cached]

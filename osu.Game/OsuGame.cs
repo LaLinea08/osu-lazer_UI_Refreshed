@@ -184,7 +184,9 @@ namespace osu.Game
 
         public virtual StableStorage GetStorageForStableInstall() => null;
 
-        private float toolbarOffset => (Toolbar?.Position.Y ?? 0) + (Toolbar?.DrawHeight ?? 0);
+        // Named for the `Toolbar` component it reads from; the toolbar itself is now a vertical
+        // navigation rail docked to the left edge, so this reserves horizontal (not vertical) space.
+        private float toolbarOffset => (Toolbar?.Position.X ?? 0) + (Toolbar?.DrawWidth ?? 0);
 
         private IdleTracker idleTracker;
 
@@ -1730,8 +1732,8 @@ namespace osu.Game
         {
             base.UpdateAfterChildren();
 
-            ScreenOffsetContainer.Padding = new MarginPadding { Top = toolbarOffset };
-            overlayOffsetContainer.Padding = new MarginPadding { Top = toolbarOffset };
+            ScreenOffsetContainer.Padding = new MarginPadding { Left = toolbarOffset };
+            overlayOffsetContainer.Padding = new MarginPadding { Left = toolbarOffset };
 
             adjustGlobalScreenOffset();
 

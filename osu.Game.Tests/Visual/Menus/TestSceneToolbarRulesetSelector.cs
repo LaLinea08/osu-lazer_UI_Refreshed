@@ -27,8 +27,8 @@ namespace osu.Game.Tests.Visual.Menus
 
             Child = new Container
             {
-                RelativeSizeAxes = Axes.X,
-                Height = Toolbar.HEIGHT,
+                AutoSizeAxes = Axes.Y,
+                Width = Toolbar.RAIL_WIDTH,
                 Child = new ToolbarRulesetSelector(),
             };
         }

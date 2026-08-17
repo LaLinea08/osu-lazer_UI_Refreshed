@@ -16,8 +16,6 @@ namespace osu.Game.Overlays.Toolbar
 {
     public partial class ToolbarNotificationButton : ToolbarOverlayToggleButton
     {
-        protected override Anchor TooltipAnchor => Anchor.TopRight;
-
         public IBindable<int> NotificationCount = new BindableInt();
 
         private readonly CountCircle countDisplay;
@@ -30,9 +28,9 @@ namespace osu.Game.Overlays.Toolbar
             {
                 Alpha = 0,
                 Height = 16,
-                RelativePositionAxes = Axes.Both,
-                Origin = Anchor.Centre,
-                Position = new Vector2(0.7f, 0.25f),
+                Anchor = Anchor.TopRight,
+                Origin = Anchor.TopRight,
+                Margin = new MarginPadding { Top = 8, Right = 8 },
             });
         }
 

@@ -1,9 +1,11 @@
-﻿// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
+// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
 #nullable disable
 
 using System;
+using osu.Framework.Allocation;
+using osu.Framework.Bindables;
 using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Colour;
@@ -11,19 +13,23 @@ using osu.Framework.Graphics.Containers;
 using osu.Game.Graphics;
 using osuTK;
 using osu.Framework.Graphics.Shapes;
-using osu.Framework.Allocation;
-using osu.Framework.Bindables;
 using osu.Framework.Input.Events;
+using osu.Game.Graphics.Containers;
+using osu.Game.Graphics.UIRefresh;
 using osu.Game.Rulesets;
 using osu.Framework.Input.Bindings;
-using osu.Game.Graphics.Containers;
 using osu.Game.Input.Bindings;
 
 namespace osu.Game.Overlays.Toolbar
 {
+    /// <summary>
+    /// The global navigation rail: a narrow, deep-charcoal vertical strip docked to the left edge
+    /// of the screen, hosting every top-level destination and toggle previously found in the
+    /// (horizontal) toolbar. See CUSTOM_UI.md for the rationale behind this layout.
+    /// </summary>
     public partial class Toolbar : OverlayContainer, IKeyBindingHandler<GlobalAction>
     {
-        public const float HEIGHT = 40;
+        public const float RAIL_WIDTH = 76;
         public const float TOOLTIP_HEIGHT = 30;
 
         /// <summary>
@@ -46,8 +52,8 @@ namespace osu.Game.Overlays.Toolbar
 
         public Toolbar()
         {
-            RelativeSizeAxes = Axes.X;
-            Size = new Vector2(1, HEIGHT);
+            RelativeSizeAxes = Axes.Y;
+            Size = new Vector2(RAIL_WIDTH, 1);
             AlwaysPresent = true;
         }
 
@@ -74,113 +80,80 @@ namespace osu.Game.Overlays.Toolbar
                 new GridContainer
                 {
                     RelativeSizeAxes = Axes.Both,
-                    ColumnDimensions = new[]
+                    RowDimensions = new[]
                     {
                         new Dimension(GridSizeMode.AutoSize),
                         new Dimension(),
-                        new Dimension(GridSizeMode.AutoSize)
+                        new Dimension(GridSizeMode.AutoSize),
                     },
                     Content = new[]
                     {
                         new Drawable[]
                         {
-                            new Container
+                            new FillFlowContainer
                             {
-                                Name = "Left buttons",
-                                RelativeSizeAxes = Axes.Y,
-                                AutoSizeAxes = Axes.X,
-                                Depth = float.MinValue,
+                                Name = "Top group",
+                                RelativeSizeAxes = Axes.X,
+                                AutoSizeAxes = Axes.Y,
+                                Direction = FillDirection.Vertical,
+                                Padding = new MarginPadding { Top = DesignTokens.Spacing.S },
                                 Children = new Drawable[]
                                 {
-                                    new Box
+                                    new ToolbarHomeButton
                                     {
-                                        Colour = OsuColour.Gray(0.1f),
-                                        RelativeSizeAxes = Axes.Both,
+                                        Action = () => OnHome?.Invoke()
                                     },
-                                    new FillFlowContainer
-                                    {
-                                        Direction = FillDirection.Horizontal,
-                                        RelativeSizeAxes = Axes.Y,
-                                        AutoSizeAxes = Axes.X,
-                                        Children = new Drawable[]
-                                        {
-                                            new ToolbarSettingsButton(),
-                                            new ToolbarHomeButton
-                                            {
-                                                Action = () => OnHome?.Invoke()
-                                            },
-                                        },
-                                    },
+                                    new RailSeparator(),
                                 }
-                            },
-                            new Container
+                            }
+                        },
+                        new Drawable[]
+                        {
+                            new OsuScrollContainer(Direction.Vertical)
                             {
-                                Name = "Ruleset selector",
+                                Name = "Middle group",
                                 RelativeSizeAxes = Axes.Both,
-                                Children = new Drawable[]
+                                ScrollbarVisible = false,
+                                Child = new FillFlowContainer
                                 {
-                                    new OsuScrollContainer(Direction.Horizontal)
+                                    RelativeSizeAxes = Axes.X,
+                                    AutoSizeAxes = Axes.Y,
+                                    Direction = FillDirection.Vertical,
+                                    Children = new Drawable[]
                                     {
-                                        ScrollbarVisible = false,
-                                        RelativeSizeAxes = Axes.Both,
-                                        Masking = false,
-                                        Children = new Drawable[]
-                                        {
-                                            rulesetSelector = new ToolbarRulesetSelector()
-                                        }
-                                    },
-                                    new Box
-                                    {
-                                        Colour = ColourInfo.GradientHorizontal(OsuColour.Gray(0.1f).Opacity(0), OsuColour.Gray(0.1f)),
-                                        Width = 50,
-                                        RelativeSizeAxes = Axes.Y,
-                                        Anchor = Anchor.TopRight,
-                                        Origin = Anchor.TopRight,
-                                    },
+                                        rulesetSelector = new ToolbarRulesetSelector(),
+                                        new RailSeparator(),
+                                        new ToolbarBeatmapListingButton(),
+                                        new ToolbarRankingsButton(),
+                                        new ToolbarChatButton(),
+                                        new ToolbarSocialButton(),
+                                        new ToolbarWikiButton(),
+                                        new ToolbarNewsButton(),
+                                        new ToolbarChangelogButton(),
+                                        new RailSeparator(),
+                                        new ToolbarMusicButton(),
+                                        new ToolbarClock(),
+                                    }
                                 }
-                            },
-                            new Container
+                            }
+                        },
+                        new Drawable[]
+                        {
+                            new FillFlowContainer
                             {
-                                Name = "Right buttons",
-                                RelativeSizeAxes = Axes.Y,
-                                AutoSizeAxes = Axes.X,
-                                Anchor = Anchor.TopRight,
-                                Origin = Anchor.TopRight,
+                                Name = "Bottom group",
+                                RelativeSizeAxes = Axes.X,
+                                AutoSizeAxes = Axes.Y,
+                                Direction = FillDirection.Vertical,
+                                Padding = new MarginPadding { Bottom = DesignTokens.Spacing.S },
                                 Children = new Drawable[]
                                 {
-                                    new Box
-                                    {
-                                        Colour = OsuColour.Gray(0.1f),
-                                        RelativeSizeAxes = Axes.Both,
-                                    },
-                                    new FillFlowContainer
-                                    {
-                                        Anchor = Anchor.TopRight,
-                                        Origin = Anchor.TopRight,
-                                        Direction = FillDirection.Horizontal,
-                                        RelativeSizeAxes = Axes.Y,
-                                        AutoSizeAxes = Axes.X,
-                                        Children = new Drawable[]
-                                        {
-                                            new ToolbarNewsButton(),
-                                            new ToolbarChangelogButton(),
-                                            new ToolbarWikiButton(),
-                                            new ToolbarRankingsButton(),
-                                            new ToolbarBeatmapListingButton(),
-                                            new ToolbarChatButton(),
-                                            new ToolbarSocialButton(),
-                                            new ToolbarMusicButton(),
-                                            //new ToolbarButton
-                                            //{
-                                            //    Icon = FontAwesome.Solid.search
-                                            //},
-                                            userButton = new ToolbarUserButton(),
-                                            new ToolbarClock(),
-                                            new ToolbarNotificationButton(),
-                                        }
-                                    },
+                                    new RailSeparator(),
+                                    new ToolbarNotificationButton(),
+                                    userButton = new ToolbarUserButton(),
+                                    new ToolbarSettingsButton(),
                                 }
-                            },
+                            }
                         },
                     }
                 },
@@ -203,6 +176,26 @@ namespace osu.Game.Overlays.Toolbar
             rulesetSelector.Current.BindTo(ruleset);
         }
 
+        /// <summary>
+        /// A thin, low-contrast horizontal rule used to separate icon groups within the rail.
+        /// </summary>
+        private partial class RailSeparator : CompositeDrawable
+        {
+            public RailSeparator()
+            {
+                RelativeSizeAxes = Axes.X;
+                Height = 1;
+                Margin = new MarginPadding { Vertical = DesignTokens.Spacing.XS, Horizontal = DesignTokens.Spacing.M };
+
+                InternalChild = new Box
+                {
+                    RelativeSizeAxes = Axes.X,
+                    Height = 1,
+                    Colour = DesignTokens.Colour.BorderOnRail,
+                };
+            }
+        }
+
         public partial class ToolbarBackground : Container
         {
             public Bindable<bool> ShowGradient { get; } = new BindableBool();
@@ -217,16 +210,17 @@ namespace osu.Game.Overlays.Toolbar
                     new Box
                     {
                         RelativeSizeAxes = Axes.Both,
-                        Colour = OsuColour.Gray(0.1f),
+                        Colour = DesignTokens.Colour.Rail,
                     },
                     gradientBackground = new Box
                     {
-                        RelativeSizeAxes = Axes.X,
-                        Anchor = Anchor.BottomLeft,
+                        RelativeSizeAxes = Axes.Y,
+                        Anchor = Anchor.TopRight,
+                        Origin = Anchor.TopRight,
                         Alpha = 0,
-                        Height = 80,
-                        Colour = ColourInfo.GradientVertical(
-                            OsuColour.Gray(0f).Opacity(0.7f), OsuColour.Gray(0).Opacity(0)),
+                        Width = 40,
+                        Colour = ColourInfo.GradientHorizontal(
+                            OsuColour.Gray(0f).Opacity(0), OsuColour.Gray(0).Opacity(0.4f)),
                     },
                 };
             }
@@ -286,7 +280,7 @@ namespace osu.Game.Overlays.Toolbar
 
         protected override void PopIn()
         {
-            this.MoveToY(0, transition_time, Easing.OutQuint);
+            this.MoveToX(0, transition_time, Easing.OutQuint);
             this.FadeIn(transition_time / 4, Easing.OutQuint);
         }
 
@@ -294,7 +288,7 @@ namespace osu.Game.Overlays.Toolbar
         {
             userButton.StateContainer?.Hide();
 
-            this.MoveToY(-DrawSize.Y, transition_time, Easing.OutQuint);
+            this.MoveToX(-DrawSize.X, transition_time, Easing.OutQuint);
             this.FadeOut(transition_time, Easing.InQuint);
         }
 

@@ -30,8 +30,8 @@ namespace osu.Game.Tests.Visual.UserInterface
                 {
                     Anchor = Anchor.Centre,
                     Origin = Anchor.Centre,
-                    AutoSizeAxes = Axes.X,
-                    Height = Toolbar.HEIGHT,
+                    AutoSizeAxes = Axes.Y,
+                    Width = Toolbar.RAIL_WIDTH,
                     Child = selector = new ToolbarRulesetSelector()
                 };
             });
@@ -54,15 +54,15 @@ namespace osu.Game.Tests.Visual.UserInterface
                 {
                     Anchor = Anchor.Centre,
                     Origin = Anchor.Centre,
-                    AutoSizeAxes = Axes.X,
-                    Height = Toolbar.HEIGHT,
+                    AutoSizeAxes = Axes.Y,
+                    Width = Toolbar.RAIL_WIDTH,
                     Child = selector = new TestSelector()
                 };
 
                 selector.Current.Value = rulesets.GetRuleset(2);
             });
 
-            AddAssert("mode line has moved", () => selector.ModeButtonLine.DrawPosition.X > 0);
+            AddAssert("mode line has moved", () => selector.ModeButtonLine.DrawPosition.Y > 0);
         }
 
         private partial class TestSelector : ToolbarRulesetSelector

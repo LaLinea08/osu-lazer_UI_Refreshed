@@ -33,8 +33,8 @@ namespace osu.Game.Tests.Visual.Menus
                 {
                     Anchor = Anchor.Centre,
                     Origin = Anchor.Centre,
-                    RelativeSizeAxes = Axes.X,
-                    Height = Toolbar.HEIGHT,
+                    RelativeSizeAxes = Axes.Y,
+                    Width = Toolbar.RAIL_WIDTH,
                     Children = new Drawable[]
                     {
                         new Box
@@ -46,23 +46,23 @@ namespace osu.Game.Tests.Visual.Menus
                         {
                             Anchor = Anchor.Centre,
                             Origin = Anchor.Centre,
-                            RelativeSizeAxes = Axes.Y,
-                            AutoSizeAxes = Axes.X,
-                            Direction = FillDirection.Horizontal,
+                            RelativeSizeAxes = Axes.X,
+                            AutoSizeAxes = Axes.Y,
+                            Direction = FillDirection.Vertical,
                             Children = new Drawable[]
                             {
                                 new Box
                                 {
                                     Colour = Color4.DarkRed,
-                                    RelativeSizeAxes = Axes.Y,
-                                    Width = 2,
+                                    RelativeSizeAxes = Axes.X,
+                                    Height = 2,
                                 },
                                 toolbarClock = new ToolbarClock(),
                                 new Box
                                 {
                                     Colour = Color4.DarkRed,
-                                    RelativeSizeAxes = Axes.Y,
-                                    Width = 2,
+                                    RelativeSizeAxes = Axes.X,
+                                    Height = 2,
                                 },
                             }
                         },

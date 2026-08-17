@@ -10,7 +10,6 @@ using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Effects;
 using osu.Framework.Graphics.Sprites;
 using osu.Game.Graphics;
-using osu.Game.Graphics.Sprites;
 using osu.Game.Graphics.UserInterface;
 using osu.Game.Localisation;
 using osu.Game.Online.API;
@@ -33,11 +32,8 @@ namespace osu.Game.Overlays.Toolbar
 
         private IBindable<APIState> apiState = null!;
 
-        private OsuSpriteText usernameText = null!;
-
         public ToolbarUserButton()
         {
-            ButtonContent.AutoSizeAxes = Axes.X;
         }
 
         [BackgroundDependencyLoader]
@@ -45,19 +41,13 @@ namespace osu.Game.Overlays.Toolbar
         {
             Flow.AddRange(new Drawable[]
             {
-                usernameText = new OsuSpriteText
-                {
-                    Anchor = Anchor.CentreLeft,
-                    Origin = Anchor.CentreLeft,
-                    Margin = new MarginPadding { Right = 5 },
-                },
                 new Container
                 {
                     Masking = true,
-                    CornerRadius = 4,
-                    Size = new Vector2(32),
-                    Anchor = Anchor.CentreLeft,
-                    Origin = Anchor.CentreLeft,
+                    CornerRadius = 6,
+                    Size = new Vector2(28),
+                    Anchor = Anchor.Centre,
+                    Origin = Anchor.Centre,
                     EdgeEffect = new EdgeEffectParameters
                     {
                         Type = EdgeEffectType.Shadow,
@@ -91,22 +81,24 @@ namespace osu.Game.Overlays.Toolbar
                 },
                 new TransientUserStatisticsUpdateDisplay
                 {
+                    Anchor = Anchor.Centre,
+                    Origin = Anchor.Centre,
                     Alpha = 0,
                 }
             });
+
+            StateContainer = login;
 
             apiState = api.State.GetBoundCopy();
             apiState.BindValueChanged(onlineStateChanged, true);
 
             localUser = api.LocalUser.GetBoundCopy();
             localUser.BindValueChanged(userChanged, true);
-
-            StateContainer = login;
         }
 
         private void userChanged(ValueChangedEvent<APIUser> user) => Schedule(() =>
         {
-            usernameText.Text = user.NewValue.Username;
+            TooltipMain = user.NewValue.Username;
             avatar.User = user.NewValue;
         });
 

@@ -13,6 +13,7 @@ using osu.Framework.Input.Events;
 using osu.Game.Configuration;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Containers;
+using osu.Game.Graphics.UIRefresh;
 using osu.Game.Graphics.UserInterface;
 using osuTK;
 using osuTK.Graphics;
@@ -32,8 +33,8 @@ namespace osu.Game.Overlays.Toolbar
 
         public ToolbarClock()
         {
-            RelativeSizeAxes = Axes.Y;
-            AutoSizeAxes = Axes.X;
+            RelativeSizeAxes = Axes.X;
+            AutoSizeAxes = Axes.Y;
         }
 
         [BackgroundDependencyLoader]
@@ -46,8 +47,8 @@ namespace osu.Game.Overlays.Toolbar
             {
                 new Container
                 {
-                    RelativeSizeAxes = Axes.Y,
-                    AutoSizeAxes = Axes.X,
+                    RelativeSizeAxes = Axes.X,
+                    AutoSizeAxes = Axes.Y,
                     Padding = new MarginPadding(ToolbarButton.PADDING),
                     Children = new Drawable[]
                     {
@@ -55,15 +56,14 @@ namespace osu.Game.Overlays.Toolbar
                         {
                             RelativeSizeAxes = Axes.Both,
                             Masking = true,
-                            CornerRadius = 6,
-                            CornerExponent = 3f,
+                            CornerRadius = DesignTokens.Radius.Small,
+                            CornerExponent = 2.5f,
                             Children = new Drawable[]
                             {
                                 hoverBackground = new Box
                                 {
                                     RelativeSizeAxes = Axes.Both,
-                                    Colour = OsuColour.Gray(80).Opacity(180),
-                                    Blending = BlendingParameters.Additive,
+                                    Colour = Color4.White.Opacity(0.06f),
                                     Alpha = 0,
                                 },
                                 flashBackground = new Box
@@ -77,22 +77,25 @@ namespace osu.Game.Overlays.Toolbar
                         },
                         new FillFlowContainer
                         {
-                            RelativeSizeAxes = Axes.Y,
-                            AutoSizeAxes = Axes.X,
-                            Direction = FillDirection.Horizontal,
-                            Spacing = new Vector2(5),
-                            Padding = new MarginPadding(10),
+                            RelativeSizeAxes = Axes.X,
+                            AutoSizeAxes = Axes.Y,
+                            Anchor = Anchor.Centre,
+                            Origin = Anchor.Centre,
+                            Direction = FillDirection.Vertical,
+                            Spacing = new Vector2(0, 4),
+                            Padding = new MarginPadding { Vertical = 10 },
                             Children = new Drawable[]
                             {
                                 analog = new AnalogClockDisplay
                                 {
-                                    Anchor = Anchor.CentreLeft,
-                                    Origin = Anchor.CentreLeft,
+                                    Anchor = Anchor.TopCentre,
+                                    Origin = Anchor.TopCentre,
                                 },
                                 digital = new DigitalClockDisplay
                                 {
-                                    Anchor = Anchor.CentreLeft,
-                                    Origin = Anchor.CentreLeft,
+                                    Anchor = Anchor.TopCentre,
+                                    Origin = Anchor.TopCentre,
+                                    Scale = new Vector2(0.8f),
                                 }
                             }
                         }

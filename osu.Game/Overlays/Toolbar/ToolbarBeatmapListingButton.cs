@@ -9,8 +9,6 @@ namespace osu.Game.Overlays.Toolbar
 {
     public partial class ToolbarBeatmapListingButton : ToolbarOverlayToggleButton
     {
-        protected override Anchor TooltipAnchor => Anchor.TopRight;
-
         public ToolbarBeatmapListingButton()
         {
             Hotkey = GlobalAction.ToggleBeatmapListing;

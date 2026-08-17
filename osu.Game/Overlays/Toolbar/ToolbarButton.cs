@@ -1,4 +1,4 @@
-﻿// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
+// Copyright (c) ppy Pty Ltd <contact@ppy.sh>. Licensed under the MIT Licence.
 // See the LICENCE file in the repository root for full licence text.
 
 using osu.Framework.Allocation;
@@ -11,9 +11,9 @@ using osu.Framework.Input.Bindings;
 using osu.Framework.Input.Events;
 using osu.Framework.Localisation;
 using osu.Game.Graphics;
-using osu.Game.Graphics.Backgrounds;
 using osu.Game.Graphics.Containers;
 using osu.Game.Graphics.Sprites;
+using osu.Game.Graphics.UIRefresh;
 using osu.Game.Graphics.UserInterface;
 using osu.Game.Input.Bindings;
 using osuTK;
@@ -23,7 +23,7 @@ namespace osu.Game.Overlays.Toolbar
 {
     public abstract partial class ToolbarButton : OsuClickableContainer, IKeyBindingHandler<GlobalAction>
     {
-        public const float PADDING = 3;
+        public const float PADDING = 6;
 
         protected GlobalAction? Hotkey { get; set; }
 
@@ -47,8 +47,6 @@ namespace osu.Game.Overlays.Toolbar
             set => tooltip2.Text = value;
         }
 
-        protected virtual Anchor TooltipAnchor => Anchor.TopLeft;
-
         protected readonly Container ButtonContent;
         protected ConstrainedIconContainer IconContainer;
         protected Box HoverBackground;
@@ -64,15 +62,15 @@ namespace osu.Game.Overlays.Toolbar
 
         protected ToolbarButton()
         {
-            AutoSizeAxes = Axes.X;
-            RelativeSizeAxes = Axes.Y;
+            AutoSizeAxes = Axes.Y;
+            RelativeSizeAxes = Axes.X;
 
             Children = new Drawable[]
             {
                 ButtonContent = new Container
                 {
-                    Width = Toolbar.HEIGHT,
-                    RelativeSizeAxes = Axes.Y,
+                    Height = Toolbar.RAIL_WIDTH * 0.68f,
+                    RelativeSizeAxes = Axes.X,
                     Padding = new MarginPadding(PADDING),
                     Children = new Drawable[]
                     {
@@ -80,15 +78,14 @@ namespace osu.Game.Overlays.Toolbar
                         {
                             RelativeSizeAxes = Axes.Both,
                             Masking = true,
-                            CornerRadius = 6,
-                            CornerExponent = 3f,
+                            CornerRadius = DesignTokens.Radius.Small,
+                            CornerExponent = 2.5f,
                             Children = new Drawable[]
                             {
                                 HoverBackground = new Box
                                 {
                                     RelativeSizeAxes = Axes.Both,
-                                    Colour = OsuColour.Gray(80).Opacity(180),
-                                    Blending = BlendingParameters.Additive,
+                                    Colour = Color4.White.Opacity(0.06f),
                                     Alpha = 0,
                                 },
                                 flashBackground = new Box
@@ -102,19 +99,18 @@ namespace osu.Game.Overlays.Toolbar
                         },
                         Flow = new FillFlowContainer
                         {
-                            Direction = FillDirection.Horizontal,
-                            Anchor = Anchor.TopCentre,
-                            Origin = Anchor.TopCentre,
-                            Padding = new MarginPadding { Left = Toolbar.HEIGHT / 2, Right = Toolbar.HEIGHT / 2 },
-                            RelativeSizeAxes = Axes.Y,
-                            AutoSizeAxes = Axes.X,
+                            Direction = FillDirection.Vertical,
+                            Anchor = Anchor.Centre,
+                            Origin = Anchor.Centre,
+                            AutoSizeAxes = Axes.Both,
+                            Spacing = new Vector2(0, 2),
                             Children = new Drawable[]
                             {
                                 IconContainer = new ConstrainedIconContainer
                                 {
-                                    Anchor = Anchor.CentreLeft,
-                                    Origin = Anchor.CentreLeft,
-                                    Size = new Vector2(20),
+                                    Anchor = Anchor.Centre,
+                                    Origin = Anchor.Centre,
+                                    Size = new Vector2(22),
                                     Alpha = 0,
                                 },
                             },
@@ -125,24 +121,20 @@ namespace osu.Game.Overlays.Toolbar
                 {
                     Direction = FillDirection.Vertical,
                     RelativeSizeAxes = Axes.Both, // stops us being considered in parent's autosize
-                    Anchor = TooltipAnchor.HasFlag(Anchor.x0) ? Anchor.BottomLeft : Anchor.BottomRight,
-                    Origin = TooltipAnchor,
-                    Position = new Vector2(TooltipAnchor.HasFlag(Anchor.x0) ? 5 : -5, 5),
+                    Anchor = Anchor.CentreRight,
+                    Origin = Anchor.CentreLeft,
+                    Position = new Vector2(8, 0),
                     Alpha = 0,
                     Children = new Drawable[]
                     {
                         tooltip1 = new OsuSpriteText
                         {
-                            Anchor = TooltipAnchor,
-                            Origin = TooltipAnchor,
                             Shadow = true,
-                            Font = OsuFont.GetFont(size: 22, weight: FontWeight.Bold),
+                            Font = OsuFont.GetFont(size: 20, weight: FontWeight.Bold),
                         },
                         subTooltipFlow = new FillFlowContainer
                         {
                             AutoSizeAxes = Axes.Both,
-                            Anchor = TooltipAnchor,
-                            Origin = TooltipAnchor,
                             Direction = FillDirection.Horizontal,
                             Children = new Drawable[]
                             {
@@ -205,29 +197,6 @@ namespace osu.Game.Overlays.Toolbar
 
         public void OnReleased(KeyBindingReleaseEvent<GlobalAction> e)
         {
-        }
-    }
-
-    public partial class OpaqueBackground : Container
-    {
-        public OpaqueBackground()
-        {
-            RelativeSizeAxes = Axes.Both;
-
-            Children = new Drawable[]
-            {
-                new Box
-                {
-                    RelativeSizeAxes = Axes.Both,
-                    Colour = OsuColour.Gray(30)
-                },
-                new Triangles
-                {
-                    RelativeSizeAxes = Axes.Both,
-                    ColourLight = OsuColour.Gray(40),
-                    ColourDark = OsuColour.Gray(20),
-                },
-            };
         }
     }
 }

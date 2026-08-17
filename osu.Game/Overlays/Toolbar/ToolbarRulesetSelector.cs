@@ -37,8 +37,8 @@ namespace osu.Game.Overlays.Toolbar
 
         public ToolbarRulesetSelector()
         {
-            RelativeSizeAxes = Axes.Y;
-            AutoSizeAxes = Axes.X;
+            RelativeSizeAxes = Axes.X;
+            AutoSizeAxes = Axes.Y;
         }
 
         [BackgroundDependencyLoader]
@@ -46,24 +46,19 @@ namespace osu.Game.Overlays.Toolbar
         {
             AddRangeInternal(new[]
             {
-                new OpaqueBackground
-                {
-                    Depth = 1,
-                    Masking = true,
-                },
                 ModeButtonLine = new Container
                 {
-                    Size = new Vector2(Toolbar.HEIGHT, 3),
-                    Anchor = Anchor.BottomLeft,
-                    Origin = Anchor.BottomLeft,
-                    Y = -1,
+                    Size = new Vector2(3, Toolbar.RAIL_WIDTH),
+                    Anchor = Anchor.TopLeft,
+                    Origin = Anchor.TopLeft,
+                    X = 1,
                     Children = new Drawable[]
                     {
                         new Circle
                         {
                             Anchor = Anchor.Centre,
                             Origin = Anchor.Centre,
-                            Size = new Vector2(18, 3),
+                            Size = new Vector2(3, 18),
                         }
                     }
                 },
@@ -107,7 +102,7 @@ namespace osu.Game.Overlays.Toolbar
         {
             if (SelectedTab != null)
             {
-                ModeButtonLine.MoveToX(SelectedTab.DrawPosition.X, !hasInitialPosition ? 0 : 500, Easing.OutElasticQuarter);
+                ModeButtonLine.MoveToY(SelectedTab.DrawPosition.Y, !hasInitialPosition ? 0 : 500, Easing.OutElasticQuarter);
                 hasInitialPosition = true;
             }
         }
@@ -148,9 +143,9 @@ namespace osu.Game.Overlays.Toolbar
 
         protected override TabFillFlowContainer CreateTabFlow() => new TabFillFlowContainer
         {
-            RelativeSizeAxes = Axes.Y,
-            AutoSizeAxes = Axes.X,
-            Direction = FillDirection.Horizontal,
+            RelativeSizeAxes = Axes.X,
+            AutoSizeAxes = Axes.Y,
+            Direction = FillDirection.Vertical,
         };
 
         protected override bool OnKeyDown(KeyDownEvent e)

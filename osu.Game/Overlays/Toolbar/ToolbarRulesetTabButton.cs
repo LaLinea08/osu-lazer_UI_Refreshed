@@ -20,8 +20,8 @@ namespace osu.Game.Overlays.Toolbar
         public ToolbarRulesetTabButton(RulesetInfo value)
             : base(value)
         {
-            AutoSizeAxes = Axes.X;
-            RelativeSizeAxes = Axes.Y;
+            AutoSizeAxes = Axes.Y;
+            RelativeSizeAxes = Axes.X;
             Child = ruleset = new RulesetButton
             {
                 Active = false,
@@ -49,7 +49,7 @@ namespace osu.Game.Overlays.Toolbar
             {
                 ButtonContent.Padding = new MarginPadding(PADDING)
                 {
-                    Bottom = 5
+                    Left = PADDING + 5
                 };
             }
 

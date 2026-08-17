@@ -76,7 +76,7 @@ namespace osu.Game.Tests.Visual.SongSelect
                 },
             };
 
-            Stack.Padding = new MarginPadding { Top = Toolbar.HEIGHT };
+            Stack.Padding = new MarginPadding { Left = Toolbar.RAIL_WIDTH };
         }
 
         protected override IReadOnlyDependencyContainer CreateChildDependencies(IReadOnlyDependencyContainer parent)

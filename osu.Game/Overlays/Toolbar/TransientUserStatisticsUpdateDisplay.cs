@@ -31,12 +31,11 @@ namespace osu.Game.Overlays.Toolbar
         [BackgroundDependencyLoader]
         private void load(UserStatisticsWatcher? userStatisticsWatcher)
         {
-            RelativeSizeAxes = Axes.Y;
+            AutoSizeAxes = Axes.Y;
 
             InternalChild = new FillFlowContainer
             {
-                RelativeSizeAxes = Axes.Y,
-                AutoSizeAxes = Axes.X,
+                AutoSizeAxes = Axes.Both,
                 Padding = new MarginPadding { Horizontal = 10 },
                 Spacing = new Vector2(10),
                 Direction = FillDirection.Horizontal,
@@ -91,7 +90,7 @@ namespace osu.Game.Overlays.Toolbar
 
                 this.FadeIn(500, Easing.OutQuint);
 
-                AutoSizeAxes = Axes.X;
+                AutoSizeAxes = Axes.Both;
                 AutoSizeDuration = 500;
                 AutoSizeEasing = Easing.OutQuint;
 
@@ -100,7 +99,7 @@ namespace osu.Game.Overlays.Toolbar
                     this.FadeOut(500, Easing.OutQuint);
                     shrinkDelegate = Schedule(() =>
                     {
-                        AutoSizeAxes = Axes.None;
+                        AutoSizeAxes = Axes.Y;
                         this.ResizeWidthTo(0, 500, Easing.OutQuint);
                     });
                 }
@@ -132,8 +131,7 @@ namespace osu.Game.Overlays.Toolbar
             [BackgroundDependencyLoader]
             private void load()
             {
-                RelativeSizeAxes = Axes.Y;
-                AutoSizeAxes = Axes.X;
+                AutoSizeAxes = Axes.Both;
                 InternalChild = new FillFlowContainer
                 {
                     AutoSizeAxes = Axes.Both,

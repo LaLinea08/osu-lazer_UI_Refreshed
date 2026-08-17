@@ -9,8 +9,6 @@ namespace osu.Game.Overlays.Toolbar
 {
     public partial class ToolbarChatButton : ToolbarOverlayToggleButton
     {
-        protected override Anchor TooltipAnchor => Anchor.TopRight;
-
         public ToolbarChatButton()
         {
             Hotkey = GlobalAction.ToggleChat;

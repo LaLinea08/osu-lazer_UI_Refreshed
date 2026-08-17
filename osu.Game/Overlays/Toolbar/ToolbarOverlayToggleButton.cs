@@ -5,17 +5,17 @@
 
 using osu.Framework.Allocation;
 using osu.Framework.Bindables;
-using osu.Framework.Extensions.Color4Extensions;
 using osu.Framework.Graphics;
 using osu.Framework.Graphics.Containers;
 using osu.Framework.Graphics.Shapes;
-using osu.Game.Graphics;
+using osu.Game.Graphics.UIRefresh;
 
 namespace osu.Game.Overlays.Toolbar
 {
     public partial class ToolbarOverlayToggleButton : ToolbarButton
     {
         private Box stateBackground;
+        private Box selectionMarker;
 
         private OverlayContainer stateContainer;
 
@@ -46,14 +46,22 @@ namespace osu.Game.Overlays.Toolbar
         }
 
         [BackgroundDependencyLoader]
-        private void load(OsuColour colours)
+        private void load()
         {
             BackgroundContent.Add(stateBackground = new Box
             {
                 RelativeSizeAxes = Axes.Both,
-                Colour = colours.Carmine.Opacity(180),
-                Blending = BlendingParameters.Additive,
+                Colour = DesignTokens.Colour.RailElevated,
                 Depth = float.MaxValue,
+                Alpha = 0,
+            });
+
+            BackgroundContent.Add(selectionMarker = new Box
+            {
+                RelativeSizeAxes = Axes.Y,
+                Width = 3,
+                Colour = DesignTokens.Colour.Accent,
+                Depth = float.MinValue,
                 Alpha = 0,
             });
 
@@ -66,10 +74,12 @@ namespace osu.Game.Overlays.Toolbar
             {
                 case Visibility.Hidden:
                     stateBackground.FadeOut(200, Easing.OutQuint);
+                    selectionMarker.FadeOut(200, Easing.OutQuint);
                     break;
 
                 case Visibility.Visible:
                     stateBackground.FadeIn(200, Easing.OutQuint);
+                    selectionMarker.FadeIn(200, Easing.OutQuint);
                     break;
             }
         }

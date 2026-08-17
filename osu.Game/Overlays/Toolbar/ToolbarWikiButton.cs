@@ -8,8 +8,6 @@ namespace osu.Game.Overlays.Toolbar
 {
     public partial class ToolbarWikiButton : ToolbarOverlayToggleButton
     {
-        protected override Anchor TooltipAnchor => Anchor.TopRight;
-
         [BackgroundDependencyLoader(true)]
         private void load(WikiOverlay wiki)
         {
