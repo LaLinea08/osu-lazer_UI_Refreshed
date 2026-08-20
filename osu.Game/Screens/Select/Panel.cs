@@ -19,6 +19,7 @@ using osu.Game.Beatmaps.ControlPoints;
 using osu.Game.Graphics;
 using osu.Game.Graphics.Carousel;
 using osu.Game.Graphics.Containers;
+using osu.Game.Graphics.UIRefresh;
 using osu.Game.Graphics.UserInterface;
 using osu.Game.Overlays;
 using osuTK;
@@ -97,7 +98,7 @@ namespace osu.Game.Screens.Select
         private BeatmapCarousel? carousel { get; set; }
 
         [BackgroundDependencyLoader]
-        private void load(OverlayColourProvider colourProvider, OsuColour colours)
+        private void load(OverlayColourProvider colourProvider)
         {
             Anchor = Anchor.TopRight;
             Origin = Anchor.TopRight;
@@ -136,7 +137,7 @@ namespace osu.Game.Screens.Select
                     hoverLayer = new Box
                     {
                         Alpha = 0,
-                        Colour = colours.Blue.Opacity(0.1f),
+                        Colour = DesignTokens.Colour.Accent.Opacity(0.12f),
                         Blending = BlendingParameters.Additive,
                         RelativeSizeAxes = Axes.Both,
                     },
@@ -287,7 +288,7 @@ namespace osu.Game.Screens.Select
         {
             bool selectedOrExpanded = Expanded.Value || Selected.Value;
 
-            var edgeEffectColour = accentColour ?? Color4Extensions.FromHex(@"4EBFFF");
+            var edgeEffectColour = accentColour ?? DesignTokens.Colour.Accent;
 
             if (selectedOrExpanded)
             {
